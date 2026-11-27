@@ -1,0 +1,33 @@
+
+spring:
+  application:
+    name: tlias-web-management
+
+  # 配置数据库连接信息
+  datasource:
+    url: jdbc:mysql://localhost:3306/tlias
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: Lin02121315
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 100MB
+
+# 配置 MyBatis
+mybatis:
+  configuration:
+    # 配置 MyBatis 的日志输出
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+
+
+  # 指定 XML 映射配置文件的位置
+  # mapper-locations: classpath:com/itheima/mapper/*.xml
+
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: DEBUG
+
+
+
