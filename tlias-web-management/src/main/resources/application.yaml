@@ -31,3 +31,9 @@ logging:
 
 
 
+#阿里云OSS
+aliyun:
+  oss:
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    bucketName: java-ai-3126
+    region: cn-beijing

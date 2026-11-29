@@ -7,8 +7,14 @@
     <insert id="insertBatch">
         insert into emp_expr (emp_id, begin, end, company, job) values
         <foreach collection="exprList" item="expr" separator=",">
-            (#{empId}, #{expr.begin}, #{expr.end}, #{expr.company}, #{expr.job})
+            (#{expr.empId}, #{expr.begin}, #{expr.end}, #{expr.company}, #{expr.job})
         </foreach>
     </insert>
+    <delete id="deleteByEmpIds">
+        delete from emp_expr where emp_id in
+        <foreach collection="empIds" item="empId" open="(" separator="," close=")">
+            #{empId}
+        </foreach>
+    </delete>
 
 </mapper>

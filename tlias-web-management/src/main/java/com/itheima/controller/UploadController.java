@@ -2,6 +2,7 @@ package com.itheima.controller;
 
 import com.itheima.pojo.Result;
 import com.itheima.utils.AliyunOSSOperator;
+import com.itheima.utils.AliyunOSSProperties;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -31,6 +32,7 @@ public class UploadController {
 //    }
     @Autowired
     private AliyunOSSOperator aliyunOSSOperator;
+
 @PostMapping("/upload")
     public Result upload(MultipartFile file) throws Exception {
         log.info("文件上传:{}",file.getOriginalFilename());
